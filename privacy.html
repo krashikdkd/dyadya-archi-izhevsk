@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e0e">
+  <title>Политика обработки персональных данных и реквизиты — Дядя Арчи</title>
+  <meta name="description" content="Как работает сайт «Дяди Арчи». Обработка данных карты и анкеты кандидата, официальные документы, контакты и реквизиты ООО «Эстетика+».">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="inside.css">
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="mural.js" defer></script>
+</head>
+<body id="top" data-page="privacy">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <defs>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5.2 7.3h13.6c.8 0 1.2.4 1.3 1.3l1 11c0 .9-.6 1.5-1.6 1.5h-15c-1 0-1.6-.6-1.6-1.5l1-11c.1-.9.5-1.3 1.3-1.3Z"/><path d="M8.3 9.5V6.4a3.7 3.7 0 0 1 7.4 0v3.1"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M7.5 2v5m9-5v5M3 10h18m-13 5 2.5 2.5 5-5"/></symbol>
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5M6 5.5h12.5V18"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17.5m-7.5-7.5 7.5 7.5-7.5 7.5"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="remove" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10.8 20 2 14.3 2 8.6a5.6 5.6 0 0 1 10-3.1 5.6 5.6 0 0 1 10 3.1C22 14.3 13.2 20 12 21Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="burger" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h14"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3c-.9-1.6-4.8.8-4.5 3.2C3.2 13.8 10.1 21 18 21.5c2.5.2 4.7-3.8 3.1-4.7l-4.2-2.6c-1.2-.8-2.4 1.5-3.3 1.1-2.2-1-3.9-2.7-5-5-.3-.8 2-1.8 1.2-3.1Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5a2.5 2.5 0 0 0-2.7-2.3H5.4a2.7 2.7 0 0 0-2.7 2.7v7.4A2.5 2.5 0 0 0 5 15.5"/></symbol>
+ </defs>
+</svg>
+<header class="topbar">
+  <div class="wrap top-inner">
+    <button class="mobile-trigger" data-panel="navigation" aria-label="Открыть навигацию"><svg class="icon"><use href="#burger"/></svg></button>
+    <a class="brand" href="index.html"><img src="images/logo.png" alt="Дядя Арчи — на главную" width="264" height="172"></a>
+    <nav class="main-nav" aria-label="Навигация">
+      <a href="index.html#menu">Меню</a>
+      <a href="index.html#bars">Наши бары</a>
+      <a href="loyalty.html" data-page-link="loyalty">Лояльность</a>
+      <a href="about.html" data-page-link="about">О нас</a>
+      <a href="career.html" data-page-link="career">Карьера</a>
+    </nav>
+    <div class="tools">
+      <button class="city" data-panel="locations"><svg class="icon"><use href="#pin"/></svg><span>Ижевск</span><svg class="icon"><use href="#down"/></svg></button>
+      <button class="book pill yellow" data-panel="booking"><svg class="icon"><use href="#calendar"/></svg><span>Бронь стола</span></button>
+      <button class="basket pill" data-panel="cart" aria-label="Корзина"><svg class="icon"><use href="#bag"/></svg><span>Корзина</span><b hidden>0</b></button>
+    </div>
+  </div>
+</header>
+
+<main class="story privacy-page">
+  <div class="wrap policy-layout">
+    <div class="policy-aside">
+      <h1>Политика обработки персональных данных</h1>
+      <nav aria-label="Разделы документа">
+        <a href="#site-data">Данные сайта</a>
+        <a href="#loyalty-data">Бонусная карта</a>
+        <a href="#hr-data">Анкета кандидата</a>
+        <a href="#company">Реквизиты ООО</a>
+      </nav>
+    </div>
+    <div class="policy-text">
+      <section id="site-data">
+        <h2>Данные сайта</h2>
+        <p>Меню можно смотреть без регистрации. Этот сайт не запрашивает имя, телефон или платёжные данные и не отправляет заказ в бар автоматически.</p>
+        <h3>Что остаётся в браузере</h3>
+        <p>Когда ты выбираешь бар, добавляешь блюдо в корзину или в избранное, браузер сохраняет номер выбранного бара, коды блюд и их количество на этом устройстве. Так при следующем визите ты увидишь свой список. Поиск по меню работает на устройстве, историю запросов сайт не сохраняет.</p>
+        <p>Выбор хранится, пока ты его не изменишь или не удалишь данные сайта. Очистить его можно в настройках браузера или кнопкой ниже. Карта и бонусы при этом сохранятся.</p>
+        <button type="button" class="pill outline" data-panel="reset">Очистить корзину и настройки</button>
+        <h3>Переходы и обращения</h3>
+        <p>Для бронирования ты сам звонишь в выбранный бар или открываешь переписку ВКонтакте. Кнопка «Скопировать заказ» помещает список в буфер обмена. Сообщение уйдёт, только когда ты его отправишь. Бронь подтверждает сотрудник бара.</p>
+        <p>При переходе на карты, в электронное меню, мессенджеры и сервисы регистрации действуют правила соответствующих сервисов. На страницах меню нет рекламных трекеров. Сайт размещён на GitHub Pages. Для безопасности хостинг <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer" target="_blank">регистрирует IP-адреса посетителей</a>.</p>
+      </section>
+      <section id="loyalty-data">
+        <h2>Бонусная карта</h2>
+        <p>Организатор программы лояльности и оператор данных держателей карт — ООО «Эстетика+». Регистрация и подтверждение номера проходят через сервис электронной карты. Данные нужны для оформления карты, учёта покупок и бонусов.</p>
+        <ul class="doc-links">
+          <li><a href="https://cards.premiumbonus.su/Archisocial/privacy-policy-agreement" target="_blank" rel="noopener noreferrer">Политика конфиденциальности программы <svg aria-hidden="true" class="icon "><use href="#ne"/></svg></a></li>
+          <li><a href="https://cards.premiumbonus.su/Archisocial/personal-data-agreement" target="_blank" rel="noopener noreferrer">Согласие на обработку персональных данных <svg aria-hidden="true" class="icon "><use href="#ne"/></svg></a></li>
+          <li><a href="https://cards.premiumbonus.su/Archisocial/newsletter-agreement" target="_blank" rel="noopener noreferrer">Согласие на получение рассылок <svg aria-hidden="true" class="icon "><use href="#ne"/></svg></a></li>
+          <li><a href="https://cards.premiumbonus.su/Archisocial/public-offer-agreement" target="_blank" rel="noopener noreferrer">Публичная оферта по бонусной карте <svg aria-hidden="true" class="icon "><use href="#ne"/></svg></a></li>
+        </ul>
+        <p>Чтобы уточнить сведения о себе, исправить данные, отказаться от уведомлений или отозвать согласие на обработку данных карты, напиши на <a href="mailto:archidad7@gmail.com">archidad7@gmail.com</a> или отправь заявление по адресу компании. Отзыв согласия на обработку данных карты прекращает участие в программе.</p>
+      </section>
+      <section id="hr-data">
+        <h2>Анкета кандидата</h2>
+        <p>Анкета открывается на сайте команды. ООО «Эстетика+» использует сведения из неё для подбора вакансии и связи с кандидатом. Данные хранятся до достижения цели, не дольше года после отправки анкеты, либо до отзыва согласия. Заявление об отзыве можно направить письменно по адресу компании.</p>
+        <ul class="doc-links">
+          <li><a href="https://hr.uarchi.ru/politika-konfidencialnosti/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности для кандидатов <svg aria-hidden="true" class="icon "><use href="#ne"/></svg></a></li>
+          <li><a href="https://hr.uarchi.ru/soglasie-na-obrabotku-dannyh/" target="_blank" rel="noopener noreferrer">Согласие на обработку данных кандидата <svg aria-hidden="true" class="icon "><use href="#ne"/></svg></a></li>
+        </ul>
+      </section>
+      <section id="company">
+        <h2>Реквизиты компании</h2>
+        <p>Общество с ограниченной ответственностью «Эстетика+»</p>
+        <dl>
+          <dt>Краткое название</dt><dd>ООО «Эстетика+»</dd>
+          <dt>ИНН</dt><dd>9729271012</dd>
+          <dt>КПП</dt><dd>772401001</dd>
+          <dt>ОГРН</dt><dd>1187746444533</dd>
+          <dt>Юридический адрес</dt><dd>115598, г. Москва, вн. тер. г. муниципальный округ Бирюлёво Восточное, ул. Загорьевская, д. 25, этаж 1, помещ. XIII, ком. 2</dd>
+          <dt>Генеральный директор</dt><dd>Леонтьева Эльмира Эльшадовна, действует на основании устава</dd>
+          <dt>Основной ОКВЭД</dt><dd>56.10 — деятельность ресторанов и услуги по доставке продуктов питания</dd>
+          <dt>Почта по вопросам карты</dt><dd><a href="mailto:archidad7@gmail.com">archidad7@gmail.com</a></dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="contacts">
+  <div class="alley" aria-label="Граффити «Дядя Арчи»" role="group">
+    <div class="mural">
+      <picture>
+        <source media="(max-width:650px)" srcset="images/yard-mobile.webp">
+        <img class="mural-art" src="images/yard.webp" alt="Арчи рисует на кирпичной стене «Дядя Арчи», а енот подсвечивает ему фонариком." loading="lazy" decoding="async">
+      </picture>
+      <div class="mural-effects" aria-hidden="true"></div>
+      <button type="button" class="paint-again" aria-label="Повторить анимацию граффити" title="Ещё раз" hidden>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.3 10a8.8 8.8 0 1 1 1.8 8M3 4v6.2h6.2"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="night">
+    <div class="wrap">
+      <div class="footer-layout">
+        <div class="footer-nav">
+          <nav aria-label="Меню и разделы сайта">
+            <div class="foot-list">
+              <a href="index.html#all" data-jump="all">Всё меню</a>
+              <button data-jump="saved">Избранное</button>
+              <button data-panel="cart">Корзина</button>
+              <button data-panel="qr">QR-код меню</button>
+            </div>
+            <div class="foot-list">
+              <a href="index.html#bars">Наши бары</a>
+              <a href="loyalty.html" data-page-link="loyalty">Лояльность</a>
+      <a href="about.html" data-page-link="about">О нас</a>
+              <a href="career.html" data-page-link="career">Карьера</a>
+            </div>
+          </nav>
+          <button class="pill yellow foot-book" data-panel="booking"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Бронь стола</button>
+        </div>
+        <div class="footer-contact">
+          <div class="foot-phone">
+            <label for="footer-bar">Телефон бара</label>
+            <a class="call-bar" href="tel:+79018697758">+7 (901) 869-77-58</a>
+            <div class="address-picker">
+              <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+              <span class="selected-address" aria-hidden="true">Пушкинская, 268Г</span>
+              <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+              <select id="footer-bar" autocomplete="off" aria-label="Выбрать адрес бара"><option value="0">Пушкинская, 268Г</option><option value="1">Пушкинская, 165</option><option value="2">Клубная, 47А</option><option value="3">9 Января, 213</option><option value="4">Карла Маркса, 244</option><option value="5">Архитектора Макарова, 2/1</option></select>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="https://vk.ru/uncle_archi_bar" target="_blank" rel="noopener" class="vk" aria-label="Сообщество «Дядя Арчи» ВКонтакте" title="Сообщество ВКонтакте">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M2 5.3h3.55c.19 5.4 2.44 7.7 4.26 8.19V5.3h3.34v4.67c1.8-.2 3.7-2.37 4.34-4.67h3.35a9.17 9.17 0 0 1-4.12 5.95c1.48.73 3.94 2.48 4.9 6.63h-3.68c-.7-2.27-2.38-4.03-4.79-4.31v4.31h-.45C5.62 17.88 2.21 13.15 2 5.3Z"/></svg>
+            </a>
+            <a class="write-vk" href="https://vk.me/uncle_archi_bar" target="_blank" rel="noopener">Написать нам <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-menu">
+          <div class="menu-caption">
+            <h2><a href="loyalty.html">Карта Арчи</a></h2>
+            <p>Копи до&nbsp;10% бонусами и&nbsp;оплачивай ими до&nbsp;половины счёта.</p>
+            <a class="learn-link" href="loyalty.html">Как это работает <svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
+          </div>
+          <button type="button" class="qr-tile" data-panel="wallet" aria-label="Увеличить QR-код бонусной карты" title="Открыть QR-код для Wallet">
+            <img src="images/wallet-qr.png" width="492" height="492" loading="lazy" decoding="async" alt="QR-код добавления бонусной карты в Wallet">
+          </button>
+          <a class="wallet-button" href="https://cards.premiumbonus.su/Archisocial/login" rel="noopener noreferrer" target="_blank"><svg class="wallet-icon" aria-hidden="true" viewBox="0 0 42 39">
+  <rect x="1" y="1" width="40" height="37" rx="8" fill="#222" stroke="#fff" stroke-opacity=".22"/>
+  <rect x="4" y="5" width="34" height="23" rx="3" fill="#ffbe30"/>
+  <rect x="4" y="9" width="34" height="22" rx="3" fill="#2f91f4"/>
+  <rect x="4" y="13" width="34" height="22" rx="3" fill="#51bd70"/>
+  <rect x="4" y="17" width="34" height="18" rx="3" fill="#f35140"/>
+  <path d="M4 21h7c4 0 5 5 10 5s6-5 10-5h7v10a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#e4dfd1"/>
+</svg><span>Добавить в <b>Wallet</b></span></a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <div class="legal-identity">
+          <a href="privacy.html#company">ООО «Эстетика+» <svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
+          <div class="legal-numbers"><span>ИНН 9729271012</span><span>КПП 772401001</span><span>ОГРН 1187746444533</span></div>
+          <p>115598, г. Москва, ул.&nbsp;Загорьевская, д.&nbsp;25, этаж&nbsp;1, помещ.&nbsp;XIII, ком.&nbsp;2</p>
+        </div>
+        <nav class="legal-links" aria-label="Правовая информация">
+          <a href="privacy.html">Политика обработки персональных данных</a>
+          <a href="https://cards.premiumbonus.su/Archisocial/public-offer-agreement" target="_blank" rel="noopener noreferrer">Оферта программы лояльности <svg aria-hidden="true" class="icon "><use href="#ne"/></svg></a>
+          <a href="privacy.html#hr-data">Документы для кандидатов</a>
+        </nav>
+      </div>
+      <div class="footer-baseline">
+        <a class="brand" href="index.html"><img src="images/logo.png" width="264" height="172" loading="lazy" alt="Дядя Арчи — на главную"></a>
+        <div class="credits">© 2026 Дядя Арчи</div>
+        <a class="round back-top" href="#top" aria-label="Наверх"><svg class="icon up" aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <button class="round dismiss" data-close aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
+  <div id="panel-body"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
