@@ -649,7 +649,7 @@ body::before{background-position:center,center,35% 20%}
 .menu-item .card-info,.menu-item .card-bottom{padding-inline:.65em}
 }
 .home-content{display:flow-root}
-.home-content .catalog{margin-top:0}
+.home-content .catalog{margin-top:clamp(20px,2.1vw,38px)}
 .home-content .browse{border-radius:0;padding-inline:0;box-shadow:0 -1px #0b0b0b;background:#0b0b0b}
 .home-content .browse::before{content:"";position:absolute;inset:-1px calc((100% - 100vw)/2) 0;background:#0b0b0b;z-index:-1;pointer-events:none;border-bottom:1px solid #ffffff15}
 body{overflow-x:clip}
@@ -661,7 +661,6 @@ body{overflow-x:clip}
 .menu-item.waiting .picture::before{background-image:none}
 .menu-item .like{backdrop-filter:none}
 .grid .more-copy{font-size:clamp(45px,5vw,86px)}
-.home-content .posters{margin-top:clamp(46px,6.4vw,118px)}
 .hero-images img:not([src]),.promo img:not([src]),.venue-photo img:not([src]){visibility:hidden}
 .no-script{color:var(--white);padding:1em 0}
 .no-script a{color:var(--yellow)}
@@ -727,7 +726,7 @@ body{overflow-x:clip}
 .quick-wallet{font-size:clamp(12px,3.3vw,14px);gap:.41em;min-height:3em;padding:.57em .68em .57em .55em}
 .quick-wallet .wallet-icon{width:1.7em}
 .home-content .grid .more-copy{font-size:clamp(42px,11.9vw,67px)}
-.home-content .posters{margin-top:3em}
+.home-content .catalog{margin-top:18px}
 .menu-item .like{width:clamp(32px,8.45vw,38px);height:auto;aspect-ratio:1}
 .menu-item .card-bottom .plus{width:2.65em;height:2.65em}
 .utilities button{width:2.64em;height:2.64em}
