@@ -10,10 +10,10 @@
   <script>const oldPage=new URLSearchParams(location.search).get('page');if(['about','career','loyalty','privacy'].includes(oldPage))location.replace(oldPage+'.html'+location.hash)</script>
   <link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css?v=5">
+  <link rel="stylesheet" href="main.css?v=6">
   <script src="menu.js?v=5" defer></script>
   <script src="app.js?v=5" defer></script>
-  <script src="mural.js?v=5" defer></script>
+  <script src="mural.js?v=6" defer></script>
 </head>
 <body id="top" data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -58,9 +58,9 @@
   <section class="posters" aria-label="Попробуйте у Дяди Арчи">
     <article class="hero poster" aria-label="Арчи рекомендует" aria-roledescription="Карусель">
       <div class="hero-images" aria-hidden="true">
-        <img class="plate current" data-sku="02795" src="dishes/02795.webp" fetchpriority="high" decoding="async" alt="">
-        <img class="plate" data-sku="01070" data-slide-src data-src="dishes/01070.webp" decoding="async" alt="">
-        <img class="plate" data-sku="02053" data-slide-src data-src="dishes/02053.webp" decoding="async" alt="">
+        <picture><source media="(max-width: 700px)" srcset="images/home-ribs-sm.webp"><img class="current" src="images/home-ribs.webp" fetchpriority="high" decoding="async" alt=""></picture>
+        <img data-slide-src data-src="images/home-tom.webp" data-srcset="images/home-tom-sm.webp 760w, images/home-tom.webp 1200w" sizes="(max-width: 639px) 94vw, (max-width: 1600px) 46vw, 745px" decoding="async" alt="">
+        <img data-slide-src data-src="images/home-wings.webp" data-srcset="images/home-wings-sm.webp 760w, images/home-wings.webp 1200w" sizes="(max-width: 639px) 94vw, (max-width: 1600px) 46vw, 745px" decoding="async" alt="">
       </div>
       <div class="hero-caption" aria-live="polite">
         <button class="hero-name" data-dish="02795">
@@ -82,11 +82,11 @@
       </div>
     </article>
     <a class="promo pizza poster" href="#menu" data-jump="pizza">
-      <img class="plate" data-sku="02694" src="dishes/02694.webp" decoding="async" alt="">
+      <picture><source media="(max-width: 700px)" srcset="images/home-pizza-sm.webp"><img src="images/home-pizza.webp" decoding="async" alt=""></picture>
       <span class="words"><span>Из печи</span><strong>Пицца от <span id="from-pizza">399</span> <i>₽</i></strong></span>
     </a>
     <a class="promo combo poster" href="#menu" data-jump="kombo">
-      <img class="plate" data-sku="02055" src="dishes/02055.webp" decoding="async" alt="">
+      <picture><source media="(max-width: 700px)" srcset="images/home-snacks-sm.webp"><img src="images/home-snacks.webp" decoding="async" alt=""></picture>
       <span class="words"><span>На компанию</span><strong>Сеты закусок</strong></span>
     </a>
     <button class="promo reserve poster" data-panel="booking">
@@ -141,9 +141,17 @@
   </section>
 </main>
 <footer id="contacts">
-  <div class="wrap mural">
-    <div class="mural-title" aria-hidden="true"><span>ДЯДЯ</span><i></i><span>АРЧИ</span></div>
-    <button class="mural-replay" type="button" aria-label="Повторить анимацию надписи «Дядя Арчи»" hidden></button>
+  <div class="alley" aria-label="Граффити «Дядя Арчи»" role="group">
+    <div class="mural">
+      <picture>
+        <source media="(max-width:650px)" srcset="images/yard-mobile.webp">
+        <img class="mural-art" src="images/yard.webp" alt="Арчи рисует на кирпичной стене «Дядя Арчи», а енот подсвечивает ему фонариком." loading="lazy" decoding="async">
+      </picture>
+      <div class="mural-effects" aria-hidden="true"></div>
+      <button type="button" class="paint-again" aria-label="Повторить анимацию граффити" title="Ещё раз" hidden>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.3 10a8.8 8.8 0 1 1 1.8 8M3 4v6.2h6.2"/></svg>
+      </button>
+    </div>
   </div>
   <div class="night">
     <div class="wrap">

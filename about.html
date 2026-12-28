@@ -9,12 +9,12 @@
   <link rel="icon" href="images/favicon.png">
   <link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css?v=5">
+  <link rel="stylesheet" href="main.css?v=6">
   <link rel="stylesheet" href="inside.css?v=5">
   <script src="menu.js?v=5" defer></script>
   <script src="app.js?v=5" defer></script>
   <script src="stories.js?v=3" defer></script>
-  <script src="mural.js?v=5" defer></script>
+  <script src="mural.js?v=6" defer></script>
 </head>
 <body id="top" data-page="about">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -110,9 +110,17 @@
   </section>
 </main>
 <footer id="contacts">
-  <div class="wrap mural">
-    <div class="mural-title" aria-hidden="true"><span>ДЯДЯ</span><i></i><span>АРЧИ</span></div>
-    <button class="mural-replay" type="button" aria-label="Повторить анимацию надписи «Дядя Арчи»" hidden></button>
+  <div class="alley" aria-label="Граффити «Дядя Арчи»" role="group">
+    <div class="mural">
+      <picture>
+        <source media="(max-width:650px)" srcset="images/yard-mobile.webp">
+        <img class="mural-art" src="images/yard.webp" alt="Арчи рисует на кирпичной стене «Дядя Арчи», а енот подсвечивает ему фонариком." loading="lazy" decoding="async">
+      </picture>
+      <div class="mural-effects" aria-hidden="true"></div>
+      <button type="button" class="paint-again" aria-label="Повторить анимацию граффити" title="Ещё раз" hidden>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.3 10a8.8 8.8 0 1 1 1.8 8M3 4v6.2h6.2"/></svg>
+      </button>
+    </div>
   </div>
   <div class="night">
     <div class="wrap">
