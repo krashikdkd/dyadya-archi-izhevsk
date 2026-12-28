@@ -323,14 +323,11 @@ body[data-scene="2"]::before{--spray:rgba(240,78,6,.34)}
 .hero-images img,.promo img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.15,.55,.31,1),opacity .38s}
 .hero-images img{opacity:0;inset:0;object-position:50% 0}
 .hero-images img.current{opacity:1}
-.hero-images:after{content:"";background:linear-gradient(0deg,#000 0%,#000e 9%,#0007 21%,#0000 40%)}
+.hero-images:after{content:"";background:linear-gradient(0deg,#060402fa,#060402d9 11%,#06040294 22%,#06040233 32%,transparent 44%)}
 .promo{background:var(--tint)}
-.promo img{inset:0 0 auto auto;width:92%;height:auto;object-position:100% 0;z-index:-2;mask-image:linear-gradient(to right,#0000,#000 22%)}
-.pizza img{width:85%}
-.places img{width:90%}
-.combo img,.pizza img,.reserve img{top:2%;mask-image:linear-gradient(to bottom,transparent,#000 var(--fade,3%)),linear-gradient(to right,#0000,#000 22%);mask-composite:intersect}
-.pizza img{--fade:2%}
-.promo:before{content:"";z-index:-1;background:linear-gradient(0deg,#030303 0%,#030303d9 17%,#03030355 38%,transparent 55%)}
+.promo img{inset:0;z-index:-2}
+.places img{object-position:50% 86%}
+.promo:before{content:"";z-index:-1;background:linear-gradient(0deg,#060402fa,#060402e6 17%,#060402ad 30%,#06040233 42%,transparent 53%)}
 .words,.hero-name{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .words{position:absolute;left:8.4%;bottom:8.4%;width:89%}
 .words>span,.annotation{font:600 9.4cqw/1.05 var(--hand);letter-spacing:-.02em;color:var(--accent);transform:rotate(-3deg);transform-origin:left bottom;text-shadow:0 1px 7px #000d}
@@ -399,9 +396,6 @@ body[data-scene="2"]::before{--spray:rgba(240,78,6,.34)}
 @media (max-width:639px){.posters{--g:clamp(10px,2.8vw,15px);grid-template-areas:"main main" "pizza set" "booking bars";grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto;margin-top:16px}
 .hero{aspect-ratio:1.015}
 .promo{aspect-ratio:1.045}
-.promo img{width:85%}
-.pizza img{width:80%}
-.places img{width:87%}
 body::before{background-position:center,center,35% 20%}
 .hero.slide-2 .headline{font-size:6.86cqw}
 .poster{border-radius:clamp(18px,4.7vw,32px)}

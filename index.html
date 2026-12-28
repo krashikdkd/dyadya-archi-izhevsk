@@ -10,7 +10,7 @@
   <script>const oldPage=new URLSearchParams(location.search).get('page');if(['about','career','loyalty','privacy'].includes(oldPage))location.replace(oldPage+'.html'+location.hash)</script>
   <link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css?v=3">
+  <link rel="stylesheet" href="main.css?v=4">
   <script src="menu.js" defer></script>
   <script src="app.js" defer></script>
   <script src="mural.js" defer></script>
@@ -58,9 +58,9 @@
   <section class="posters" aria-label="Попробуйте у Дяди Арчи">
     <article class="hero poster" aria-label="Арчи рекомендует" aria-roledescription="Карусель">
       <div class="hero-images" aria-hidden="true">
-        <picture><source media="(max-width: 700px)" srcset="images/archie-sm.webp"><img class="current" src="images/comic-archie.webp" fetchpriority="high" decoding="async" alt=""></picture>
-        <img data-slide-src data-src="images/comic-tom.webp" decoding="async" alt="">
-        <img data-slide-src data-src="images/comic-buffalo.webp" decoding="async" alt="">
+        <picture><source media="(max-width: 700px)" srcset="images/home-ribs-sm.webp"><img class="current" src="images/home-ribs.webp" fetchpriority="high" decoding="async" alt=""></picture>
+        <img data-slide-src data-src="images/home-tom.webp" data-srcset="images/home-tom-sm.webp 760w, images/home-tom.webp 1200w" sizes="(max-width: 639px) 94vw, (max-width: 1600px) 46vw, 745px" decoding="async" alt="">
+        <img data-slide-src data-src="images/home-wings.webp" data-srcset="images/home-wings-sm.webp 760w, images/home-wings.webp 1200w" sizes="(max-width: 639px) 94vw, (max-width: 1600px) 46vw, 745px" decoding="async" alt="">
       </div>
       <div class="hero-caption" aria-live="polite">
         <button class="hero-name" data-dish="02795">
@@ -82,19 +82,19 @@
       </div>
     </article>
     <a class="promo pizza poster" href="#menu" data-jump="pizza">
-      <picture><source media="(max-width: 700px)" srcset="images/comic-pizza-sm.webp"><img src="images/comic-pizza.webp" decoding="async" alt=""></picture>
+      <picture><source media="(max-width: 700px)" srcset="images/home-pizza-sm.webp"><img src="images/home-pizza.webp" decoding="async" alt=""></picture>
       <span class="words"><span>Из печи</span><strong>Пицца от <span id="from-pizza">399</span> <i>₽</i></strong></span>
     </a>
     <a class="promo combo poster" href="#menu" data-jump="kombo">
-      <picture><source media="(max-width: 700px)" srcset="images/comic-combo-sm.webp"><img src="images/comic-combo.webp" decoding="async" alt=""></picture>
+      <picture><source media="(max-width: 700px)" srcset="images/home-snacks-sm.webp"><img src="images/home-snacks.webp" decoding="async" alt=""></picture>
       <span class="words"><span>На компанию</span><strong>Сеты закусок</strong></span>
     </a>
     <button class="promo reserve poster" data-panel="booking">
-      <picture><source media="(max-width: 700px)" srcset="images/comic-book-sm.webp"><img src="images/comic-book.webp" decoding="async" alt=""></picture>
+      <picture><source media="(max-width: 700px)" srcset="images/home-drinks-sm.webp"><img src="images/perk-photo-2.webp" decoding="async" alt=""></picture>
       <span class="words"><span>Звони!</span><strong>Бронь стола</strong></span>
     </button>
     <a class="promo places poster" href="#bars">
-      <picture><source media="(max-width: 700px)" srcset="images/comic-bars-sm.webp"><img src="images/comic-bars.webp" decoding="async" alt=""></picture>
+      <picture><source media="(max-width: 700px)" srcset="images/home-lights-sm.webp"><img src="images/lights.webp" decoding="async" alt=""></picture>
       <span class="words"><span>Ижевск</span><strong>Наши бары</strong></span>
     </a>
   </section>
