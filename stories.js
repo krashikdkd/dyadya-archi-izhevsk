@@ -4,7 +4,24 @@
   const page=document.body.dataset.page;
   if(!['about','career'].includes(page))return;
   const photos=$$('[data-gallery] img').map(img=>[img.src,img.alt]);
-  if(page==='about')photos.push(['images/tables.webp','Большие окна в зале бара на Макарова']);
+  if(page==='about')photos.push(
+    ['images/lights.webp','Зал с зелёными диванами и вывеской Дяди Арчи'],
+    ['images/tables.webp','Большие окна в зале бара на Макарова']
+  );
+  const row=$('.snapshot-row');
+  if(row){
+    const cards=Array.from(row.querySelectorAll('.snapshot'));
+    row.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      const i=cards.indexOf(e.target);
+      if(i<0)return;
+      const target=e.key==='Home'?0:e.key==='End'?cards.length-1:i+(e.key==='ArrowRight'?1:-1);
+      e.preventDefault();
+      if(!cards[target])return;
+      cards[target].focus({preventScroll:true});
+      cards[target].scrollIntoView({block:'nearest',inline:'start',behavior:'instant'});
+    });
+  }
   let photo=0, finger;
   function flipGallery(step) {
     photo=(photo+step+photos.length)%photos.length;

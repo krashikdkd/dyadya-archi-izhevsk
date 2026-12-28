@@ -26,20 +26,25 @@ body[data-page="career"]::before{opacity:.45}
 .hello-arch{position:absolute;inset:-20% 0 0 46%;border-bottom-right-radius:inherit;overflow:hidden;pointer-events:none}
 .hello-arch img{position:absolute;bottom:-3%;right:1%;width:99%;height:103%;object-position:center bottom;object-fit:contain;filter:drop-shadow(.4em .15em 0 #0001)}
 .snapshot-row,.sharing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(26px,3.2vw,56px)}
-.snapshot{display:flex;flex-direction:column;gap:var(--gap);border-radius:var(--corner)}
-.snapshot:nth-child(2){flex-direction:column-reverse}
-.snapshot-pic,.snapshot-label,.hours-line,.pick{border-radius:var(--corner);position:relative;overflow:hidden;isolation:isolate;border:1px solid #ffffff36}
-.snapshot-label,.hours-line,.pick-copy{background:radial-gradient(ellipse 104% 145% at 15% 144%,#52205e,#18141a 77%,#100e10)}
-.snapshot-label{width:100%;display:flex;align-items:center;font-size:clamp(24px,2.1vw,38px);padding:.8em 1.03em;min-height:3.5em;flex:1}
-.snapshot-pic{width:100%;aspect-ratio:1/1}
+.moments{scroll-margin-top:1.25em}
+.moments h2 span{white-space:nowrap}
+.moments .snapshot-row{margin-top:clamp(30px,4.2vw,68px)}
+.snapshot{display:flex;flex-direction:column;gap:var(--gap);min-width:0;border-radius:var(--corner);cursor:zoom-in}
+.snapshot:nth-child(even){flex-direction:column-reverse}
+.snapshot-pic,.snapshot-label,.hours-line,.pick{position:relative;overflow:hidden;isolation:isolate;border:1px solid #ffffff36;border-radius:var(--corner)}
+.snapshot-label,.hours-line{display:flex;align-items:center;width:100%;font:825 clamp(19px,1.77vw,31px)/1.08 var(--display);letter-spacing:.003em;color:var(--white);text-transform:uppercase;background:radial-gradient(ellipse 96% 103% at 12% 106%,#42094b 0,#24072b 37%,#11061290 70%,transparent 100%),linear-gradient(175deg,#060506 2%,#030303 53%,#110414 100%);border:1.5px solid #363138;box-shadow:inset 0 0 0 .45px #ffffff18;border-radius:1.25em;transition:border-color .22s,color .22s}
+.snapshot-label{flex:1 0 auto;min-height:4.7em;padding:1.06em 1.35em;text-align:left}
+.snapshot-pic{flex:none;width:100%;aspect-ratio:1;border:1.5px solid #343136;border-radius:13.5%;background:#1b1819}
 .snapshot img,.prints img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.snapshot img{position:absolute;inset:0}
+.snapshot:nth-child(1) img{object-position:20% center}
 .snapshot:nth-child(2) img{object-position:center 42%}
-.snapshot:nth-child(3) img{object-position:56% center}
-.snapshot .round{position:absolute;bottom:1.2em;right:1.2em;background:#101010de;color:white;transition:background .3s,color .3s}
-.hours-line{margin-top:var(--gap);display:flex;align-items:center;justify-content:space-between;gap:1em;padding:1.4em 2.25em;background:linear-gradient(153deg,#2c1030 1%,#120d15 44%,#101010 73%)}
-.hours-line span{font-size:1.1em}
-.hours-line b{color:var(--yellow);white-space:nowrap;margin-left:.45em}
-.hours-line i{color:var(--yellow);font:800 2.2em/.8 var(--hand)}
+.snapshot:nth-child(3) img{object-position:center 50%}
+.hours-line{margin-top:var(--gap);min-height:4em;justify-content:center;gap:1.2em;padding:1em 1.25em;text-align:center}
+.hours-action,.hours-text{display:inline-flex;align-items:center;gap:.46em}
+.hours-action{color:var(--yellow)}
+.hours-action .icon{width:1.1em;height:1.1em}
+.hours-text span{font-size:1.16em}
 .sharing .pick{display:flex;flex-direction:column}
 .pick-visual{display:block;width:100%;aspect-ratio:1.49;overflow:hidden;background:#101010}
 .pick-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;transition:transform .45s}
@@ -128,9 +133,9 @@ body[data-page="career"]::before{opacity:.45}
 .gallery-controls output{color:var(--yellow);font-weight:780}
 @media(hover:hover){.prints button:hover{transform:translateY(-8px) rotate(0) scale(1.05);z-index:2}
 .snapshot:hover img,.pick:hover img,.portrait-job:hover img{transform:scale(1.045)}
-.snapshot:hover .round,.portrait-job:hover .round,.job-rows button:hover .round,.gallery-controls .round:hover{color:#111;background:var(--yellow);border-color:var(--yellow)}
+.portrait-job:hover .round,.job-rows button:hover .round,.gallery-controls .round:hover{color:#111;background:var(--yellow);border-color:var(--yellow)}
 .job-rows button:hover .job-name,.questions .recruiter:hover,.answers summary:hover,.story .pill.outline:hover{color:var(--yellow)}
-.pick:hover,.snapshot:hover .snapshot-label,.story .pill.outline:hover{border-color:var(--yellow)}
+.pick:hover,.hours-line:hover,.snapshot:hover .snapshot-label,.story .pill.outline:hover{border-color:var(--yellow)}
 }
 .career-portrait .spray-tag{filter:url(#ink-cut)}
 @media(max-width:1180px){.hello-copy{padding-left:6.5%}
@@ -144,16 +149,13 @@ body[data-page="career"]::before{opacity:.45}
 .jobs .job-rows{column-gap:1.6em}
 .job-rows .job-info{align-items:flex-start;flex-direction:column;gap:.45em}
 .job-rows .job-name{font-size:1.67em}
-.hours-line{padding:1.32em 1.65em}
 }
 @media(min-width:701px) and (max-width:1000px){.hello{margin-top:7vw}
 .hello-copy{padding-left:4.7%;padding-block:4.6%;width:52%}
 .hello-arch{left:49%;bottom:0}
 .hello-copy p{font-size:clamp(14px,1.58vw,16px)}
 .hello-copy h1{font-size:6.52vw}
-.hours-line span{display:grid;gap:.16em}
-.hours-line b{margin:0}
-.snapshot-label{font-size:clamp(21px,2.4vw,25px);padding:.75em}
+.snapshot-label{font-size:clamp(16px,2.07vw,21px);padding:1em .9em}
 .pick-copy{padding:1.35em}
 .pick strong{font-size:2.9vw}
 .squad h2{font-size:4.58vw}
@@ -185,15 +187,19 @@ body[data-page="career"]::before{opacity:.45}
 .hello-copy .hello-link{margin-top:1.52em}
 .hello-arch::after{content:'';position:absolute;inset:auto 0 -2px;height:7%;background:#ffdb27;clip-path:polygon(0 60%,30% 48%,46% 41%,50% 46%,75% 26%,96% 9%,100% 11%,100% 100%,0 100%)}
 .story-heading{gap:.7em}
-.snapshot-row,.sharing{display:flex;overscroll-behavior-x:contain;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:5px 16px 10px;scroll-padding-inline:16px;margin:1.3em -16px 0}
+.moments{--edge:16px}
+.moments h2{font-size:clamp(36px,9.45vw,55px);line-height:1;text-wrap:initial}
+.moments .snapshot-row{display:flex;align-items:stretch;gap:var(--edge);margin:clamp(24px,8.4vw,44px) calc(-1 * var(--edge)) 0;padding:0 var(--edge);scroll-padding-inline:var(--edge);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .snapshot-row::-webkit-scrollbar,.sharing::-webkit-scrollbar{display:none}
-.snapshot,.snapshot:nth-child(2),.sharing .pick{flex:none;width:min(78vw,320px);scroll-snap-align:start;flex-direction:column;gap:.72em}
-.snapshot-label{font-size:1.72em;min-height:2.89em;padding:.6em 1em}
-.snapshot img{object-position:center center}
-.hours-line{display:grid;grid-template-columns:1fr;gap:.6em;border-radius:22px;padding:1.35em;margin-top:.4em}
-.hours-line span{font-size:1em;display:flex;justify-content:space-between}
-.hours-line i{display:none}
-.hours-line .pill{margin-top:.65em}
+.snapshot{flex:0 0 min(84.5vw,420px);scroll-snap-align:start;scroll-snap-stop:always;gap:clamp(4px,1.1vw,7px)}
+.snapshot:focus-visible{outline-offset:-3px}
+.snapshot-label,.hours-line{font-size:clamp(16px,4.36vw,22px);font-weight:825;line-height:1.09}
+.snapshot-label{min-height:3.72em;padding:.9em 1.35em}
+.hours-line{flex-direction:column;gap:.21em;margin-top:clamp(7px,1.8vw,11px);padding:.93em .55em;min-height:4.65em}
+.hours-text{gap:.42em}
+.hours-text span{line-height:.75}
+.sharing{display:flex;overscroll-behavior-x:contain;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:5px 16px 10px;scroll-padding-inline:16px;margin:1.3em -16px 0}
+.sharing .pick{flex:none;width:min(78vw,320px);scroll-snap-align:start}
 .story-heading .pill{font-size:.9em;padding:.65em 1em}
 .sharing .pick{gap:0}
 .pick-copy{padding:1.3em}
@@ -244,8 +250,8 @@ body[data-page="career"]::before{opacity:.45}
 @media(max-width:374px){.hello-copy{padding-inline:6%}
 .story .choice-line{flex-wrap:wrap;font-size:1em}
 .story .choice-line .pill{flex:1}
-.hours-line{padding-inline:1em}
-.hours-line span{font-size:.95em}
+.moments{--edge:12px}
+.hours-line{font-size:15px}
 .job-cards .job-info{padding:.9em .68em}
 .job-cards .job-name{font-size:18px}
 .job-rows .job-name{font-size:1.47em}

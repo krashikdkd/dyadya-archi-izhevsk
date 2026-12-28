@@ -9,11 +9,11 @@
   <link rel="icon" href="images/favicon.png">
   <link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="inside.css">
+  <link rel="stylesheet" href="main.css?v=3">
+  <link rel="stylesheet" href="inside.css?v=3">
   <script src="menu.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="stories.js" defer></script>
+  <script src="stories.js?v=3" defer></script>
   <script src="mural.js" defer></script>
 </head>
 <body id="top" data-page="about">
@@ -65,23 +65,26 @@
     </div>
     <div class="hello-arch" aria-hidden="true"><img src="images/hello.webp" width="1160" height="1160" alt="" fetchpriority="high"></div>
   </section>
-  <section class="story-block wrap">
-    <h2>Один вечер у Арчи</h2>
-    <div class="snapshot-row">
-      <button class="snapshot" data-gallery="0" aria-label="Посмотреть фото зала">
-        <span class="snapshot-label">Займи столик у окна</span>
-        <span class="snapshot-pic"><img src="images/lights.webp" loading="lazy" alt="Зал с зелёными диванами и большой вывеской Дядя Арчи"><span class="round"><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span></span>
+  <section class="story-block wrap moments" id="moments" aria-labelledby="moments-title">
+    <h2 id="moments-title">За что любят <span>Дядю Арчи</span></h2>
+    <div class="snapshot-row" role="group" aria-labelledby="moments-title">
+      <button type="button" class="snapshot" data-gallery="0" aria-haspopup="dialog" aria-label="Вечера с друзьями. Увеличить фотографию">
+        <span class="snapshot-label">Вечера с друзьями</span>
+        <span class="snapshot-pic"><img src="images/whom-left.webp" loading="lazy" decoding="async" alt="Друзья за столиком в баре Дяди Арчи"></span>
       </button>
-      <button class="snapshot" data-gallery="1" aria-label="Посмотреть фото кухни">
-        <span class="snapshot-label">Раздели пиццу на всех</span>
-        <span class="snapshot-pic"><img src="images/pizza-chef.webp" loading="lazy" alt="Повар с горячей пиццей на кухне"><span class="round"><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span></span>
+      <button type="button" class="snapshot" data-gallery="1" aria-haspopup="dialog" aria-label="Пицца прямо из печи. Увеличить фотографию">
+        <span class="snapshot-label">Пицца прямо из печи</span>
+        <span class="snapshot-pic"><img src="images/pizza-chef.webp" loading="lazy" decoding="async" alt="Повар Дяди Арчи с горячей пиццей"></span>
       </button>
-      <button class="snapshot" data-gallery="2" aria-label="Посмотреть фото гостей">
-        <span class="snapshot-label">Засидись до закрытия</span>
-        <span class="snapshot-pic"><img src="images/whom-left.webp" loading="lazy" alt="Компания друзей за барным столиком"><span class="round"><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span></span>
+      <button type="button" class="snapshot" data-gallery="2" aria-haspopup="dialog" aria-label="Команда с характером. Увеличить фотографию">
+        <span class="snapshot-label">Команда с характером</span>
+        <span class="snapshot-pic"><img src="images/perk-photo-2.webp" loading="lazy" decoding="async" alt="Девушка из команды Дяди Арчи с двумя напитками"></span>
       </button>
     </div>
-    <div class="hours-line"><span>Воскресенье – четверг <b>до 02:00</b></span><i aria-hidden="true">× ×</i><span>Пятница и суббота <b>до 04:00</b></span><button class="yellow pill" data-panel="booking">Бронь стола <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg></button></div>
+    <button class="hours-line" type="button" data-panel="booking">
+      <span class="hours-action"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Бронь стола</span>
+      <span class="hours-text">Вс – чт до&nbsp;02:00 <span aria-hidden="true">·</span> Пт и сб до&nbsp;04:00</span>
+    </button>
   </section>
   <section class="story-block wrap">
     <div class="story-heading"><h2>Что взять на компанию</h2>
