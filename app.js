@@ -26,7 +26,6 @@ const tel = n => 'tel:+' + n.replace(/\D/g,'');
 const mapUrl = b => 'https://yandex.ru/maps/org/dyadya_archi/'+b[2]+'/';
 const price = n => n.toLocaleString('ru-RU')+' ₽';
 function pic(d, inGrid=false, index=-1) {
-  if (d.illustrated) return '<img class="food-sketch" src="'+d.image+'" loading="lazy" decoding="async" alt="Рисунок блюда">';
   if (!d.image) return '<span class="no-picture"><img src="images/logo.png" alt=""></span>';
   const hit=hitOrder.includes(d.id);
   if(!hit) state.loadCutouts?.();
@@ -55,29 +54,13 @@ function qty(d,hero=false) {
   if(hero) return '<button data-inc="'+d.id+'" class="pill yellow" aria-label="В корзину — '+dishName(d)+', '+price(d.price)+'">'+price(d.price)+icon('add')+'</button>';
   return '<button class="round yellow plus" aria-label="Добавить в корзину — '+dishName(d,true)+'" data-inc="'+d.id+'">'+icon('add')+'</button>';
 }
-// Фон привязан к блюду. В избранном и в результатах поиска он не меняется.
-const artwork = {
-  leaf:'00118 00723 02791 02902 00731 00130 01555 00354 00434 00726',
-  sea:'01076 01070 00357',
-  steam:'02910 03012 03108 02911 02694 02695 00710 02885',
-  berry:'00732 02905 02319',
-  bolt:'02797 03013 02913 03022 03041 00720 01739 00711 01446 03097',
-  gold:'00117 00343 01975 01518 02688 02690 02055 00352 00708 03038',
-  pizza:'03011 02691 02692 03161 02883',
-  woods:'00721 02892 02908 02914 02884',
-  citrus:'02906 02789 01791',
-  coffee:'00733',
-  fire:'02795 03095 03023 03040 02953 00717 02053 00727'
-};
-const themeByDish=Object.fromEntries(Object.entries(artwork).flatMap(([theme,ids])=>ids.split(' ').map(id=>[id,theme])));
-const themeFor=d=>themeByDish[d.id]||'fire';
 function badge(d) {
   const kind={'хит':'hit','новинка':'new','острое':'hot'}[d.labels[0]];
   if(!kind)return '';
   return '<span class="dish-label label-'+kind+'">'+d.labels[0]+'</span>';
 }
 function card(d,withSize=false,index=0) {
-  return '<article class="card menu-item" data-theme="'+themeFor(d)+'"><button class="card-open" data-dish="'+d.id+'">'+
+  return '<article class="card menu-item"><button class="card-open" data-dish="'+d.id+'">'+
     '<span class="picture clean">'+pic(d,true,index)+badge(d)+'</span>'+
     '<span class="card-info"><span class="dish-name">'+dishName(d,withSize)+'</span>'+
     '<span class="meta">'+d.weight+' г'+(d.kcal?' &nbsp;·&nbsp; '+d.kcal+' ккал':'')+'</span></span></button>'+
@@ -96,7 +79,7 @@ function tabs(){
 function moreCard() {return '<button class="more-card card" data-category="all"><span class="more-copy"><span>Всё</span>меню</span><span class="round">'+icon('right')+'</span><span class="stamp" aria-hidden="true">× ×</span></button>'}
 function grid(list,withSize) {return list.map((dish,i)=>card(dish,withSize,i)).join('')}
 function barOptions() {return bars.map((b,i)=>'<option value="'+i+'">'+b[0]+'</option>').join('')}
-return {byId,bars,slides,categories,hitOrder,icon,tel,mapUrl,price,pic,dishName,heart,qty,themeFor,flame,venue,tabs,moreCard,grid,barOptions};
+return {byId,bars,slides,categories,hitOrder,icon,tel,mapUrl,price,pic,dishName,heart,qty,flame,venue,tabs,moreCard,grid,barOptions};
 }
 
 
@@ -109,13 +92,13 @@ function loadCutouts(){
   if(framing) return;
   framing=document.createElement('link');
   framing.rel='stylesheet';
-  framing.href='cutouts.css';
+  framing.href='cutouts.css?v=5';
   document.body.classList.add('loading-frames');
   framing.onload=()=>document.body.classList.remove('loading-frames');
   framing.onerror=()=>{framing.onload();framing.remove();framing=null};
   document.head.append(framing);
 }
-const {byId,bars,slides,categories,hitOrder,icon,tel,mapUrl,price,pic,dishName,heart,qty,themeFor,flame,venue,tabs,moreCard,grid,barOptions}=menuView(dishes,{loadCutouts,get cart(){return cart},get favs(){return favs}});
+const {byId,bars,slides,categories,hitOrder,icon,tel,mapUrl,price,pic,dishName,heart,qty,flame,venue,tabs,moreCard,grid,barOptions}=menuView(dishes,{loadCutouts,get cart(){return cart},get favs(){return favs}});
 const getSaved = (name,def) => {
   try {return JSON.parse(localStorage.getItem('archi-'+name)) ?? def} catch {return def}
 };
@@ -174,7 +157,6 @@ function render() {
   const featureMore=category==='hits'&&!searching;
   $('.after-menu').hidden=featureMore;
   $('.quick-wallet').hidden=!featureMore;
-  refreshArt();
   if(featureMore) $('#products').insertAdjacentHTML('beforeend',moreCard());
   $('#full-menu').innerHTML=category==='all' && !searching ? 'К началу меню '+icon('down','flip') : 'Всё меню '+icon('down');
 }
@@ -245,28 +227,12 @@ const nearObserver = 'IntersectionObserver' in window ? new IntersectionObserver
 for (const img of $$('img[data-src]:not([data-slide-src])')) {
   if(nearObserver) nearObserver.observe(img); else loadArt(img);
 }
-const bgObserver='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){
-    entry.target.classList.remove('waiting');
-    bgObserver.unobserve(entry.target);
-  }
-},{rootMargin:'250px 0px'}) : null;
-function refreshArt(){
-  if(!bgObserver)return;
-  bgObserver.disconnect();
-  $$('.menu-item').forEach((item,i)=>{
-    if(i<4)return;
-    item.classList.add('waiting');
-    bgObserver.observe(item);
-  });
-}
 function setSlide(i) {
   slide=(i+slides.length)%slides.length;
   const [id,title,caption]=slides[slide];
-  document.body.dataset.scene=slide;
   $('.hero').className='hero poster slide-'+slide;
   $$('.hero-images img').forEach((img,j)=>{
-    if(slide===j && (j!==0 || !img.hasAttribute('data-src') || i!==0 || !nearObserver))loadArt(img);
+    if(slide===j) loadArt(img);
     img.classList.toggle('current',j===slide);
   });
   $$('.progress button').forEach((b,j)=>b.setAttribute('aria-current',j===slide));
@@ -306,10 +272,10 @@ function showDish(id) {
   const choices=dishes.filter(s=>d.group.startsWith('pitstsa') && d.name===s.name);
   let choose='';
   if(choices.length>1) choose='<div class="choose-size">'+choices.map(s=>'<button data-dish="'+s.id+'" aria-pressed="'+(s.id===d.id)+'">'+(s.group.endsWith('mal')?'Маленькая':'Большая')+'</button>').join('')+'</div>';
-  show('details','<div class="picture clean" data-theme="'+themeFor(d)+'">'+pic(d)+heart(d)+'</div>'+
+  show('details','<div class="picture clean">'+pic(d)+heart(d)+'</div>'+
     '<div class="dish-content"><h2 class="dish-title" id="panel-title">'+dishName(d)+'</h2>'+
     '<p class="nutrition">'+d.weight+' г &nbsp;·&nbsp; '+d.kcal+' ккал'+(d.labels.length?' &nbsp;·&nbsp; '+d.labels.join(', '):'')+'</p>'+
-    (d.description?'<p>'+d.description+'</p>':'')+(d.illustrated?'<p class="illustration-note">Блюдо показано на рисунке. Подача в баре может отличаться.</p>':'')+choose+
+    (d.description?'<p>'+d.description+'</p>':'')+choose+
     '<div class="dialog-foot"><span class="price">'+price(d.price)+'</span><div data-choice="'+d.id+'">'+dishControl(d)+'</div></div></div>');
 }
 function dishControl(d){
@@ -361,7 +327,7 @@ function change(id,step){
 function showCart() {
   const list=Object.keys(cart).map(id=>byId[id]);
   const markup=list.map(d=>'<div class="cart-row">'+
-    '<span class="picture clean" data-theme="'+themeFor(d)+'">'+pic(d)+'</span><div><h3>'+dishName(d,true)+'</h3><p class="meta">'+d.weight+' г &nbsp;·&nbsp; '+price(d.price)+'</p>'+
+    '<span class="picture clean">'+pic(d)+'</span><div><h3>'+dishName(d,true)+'</h3><p class="meta">'+d.weight+' г &nbsp;·&nbsp; '+price(d.price)+'</p>'+
     '<div class="row">'+qty(d)+'<b>'+price(d.price*cart[d.id])+'</b></div></div></div>').join('');
   show('drawer bag',heading('Корзина')+(list.length?
     '<p>Покажите список официанту или скопируйте его для сообщения в бар.</p>'+markup+
@@ -370,7 +336,7 @@ function showCart() {
     '<textarea readonly id="copy-fallback" hidden aria-label="Список блюд"></textarea>'+
     '<a class="pill outline" href="https://vk.me/uncle_archi_bar" target="_blank" rel="noopener">Написать ВКонтакте '+icon('ne')+'</a>'+
     '<button class="more" data-to-menu>Вернуться в меню</button>':
-    '<div class="cart-empty"><img class="cart-art" width="760" height="760" alt="" src="images/comic-bag.webp"><h3>В корзине пока пусто</h3><p>Выберите блюда в меню, и мы посчитаем сумму.</p>'+
+    '<div class="cart-empty">'+icon('bag')+'<h3>В корзине пока пусто</h3><p>Выберите блюда в меню, и мы посчитаем сумму.</p>'+
     '<button class="pill yellow" data-to-menu>Смотреть меню</button></div>'));
   if(list.length)$('#copy-list').onclick=async()=>{
     const order=['Здравствуйте! Подскажите, можно ли заказать эти блюда?',...list.map(d=>dishName(d,true)+' — '+cart[d.id]+' шт. × '+price(d.price)),'Итого '+price(total())].join('\n');
@@ -437,7 +403,6 @@ if(homePage){
       const id=node.dataset.favorite;
       if (favs.has(id)) node.outerHTML=heart(byId[id]);
     }
-    refreshArt();
   }
   setSlide(0);updateAnchor();
 }
@@ -453,7 +418,7 @@ function changeBranch(index,persist=true) {
   $('.selected-address').textContent=address;
   const phone = $('.call-bar');
   phone.href=tel(number);
-  phone.textContent=number;
+  phone.querySelector('.phone-number').textContent=number;
   phone.setAttribute('aria-label','Позвонить в бар на улице '+address+', '+number);
   if(persist) save('bar',branch);
 }

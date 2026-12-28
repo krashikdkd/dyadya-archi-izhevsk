@@ -9,11 +9,11 @@
   <link rel="icon" href="images/favicon.png">
   <link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css?v=3">
-  <link rel="stylesheet" href="inside.css?v=3">
-  <script src="menu.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="mural.js" defer></script>
+  <link rel="stylesheet" href="main.css?v=5">
+  <link rel="stylesheet" href="inside.css?v=5">
+  <script src="menu.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
+  <script src="mural.js?v=5" defer></script>
 </head>
 <body id="top" data-page="loyalty">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -59,11 +59,12 @@
       <span class="ink-note">Программа лояльности</span>
       <h1 id="loyalty-title">Бонусная карта<br>Дяди Арчи</h1>
     </div>
-    <div class="club-art">
-      <picture>
-        <source media="(max-width: 700px)" srcset="images/loyalty-sm.webp">
-        <img src="images/loyalty.webp" alt="Арчи в жёлтой кепке протягивает бонусную карту" width="1402" height="1122" fetchpriority="high">
-      </picture>
+    <div class="club-art" aria-hidden="true">
+      <div class="club-card">
+        <img src="images/logo.png" width="264" height="172" alt="">
+        <span class="card-cross"></span>
+        <span class="card-sign">Карта Арчи</span>
+      </div>
     </div>
     <div class="club-start">
       <p>Возвращай от <b>3 до 10%</b> суммы заказа бонусами. Оплачивай ими до&nbsp;половины следующего счёта в&nbsp;любом нашем баре.</p>
@@ -125,17 +126,9 @@
   </section>
 </main>
 <footer id="contacts">
-  <div class="alley" aria-label="Граффити «Дядя Арчи»" role="group">
-    <div class="mural">
-      <picture>
-        <source media="(max-width:650px)" srcset="images/yard-mobile.webp">
-        <img class="mural-art" src="images/yard.webp" alt="Арчи рисует на кирпичной стене «Дядя Арчи», а енот подсвечивает ему фонариком." loading="lazy" decoding="async">
-      </picture>
-      <div class="mural-effects" aria-hidden="true"></div>
-      <button type="button" class="paint-again" aria-label="Повторить анимацию граффити" title="Ещё раз" hidden>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.3 10a8.8 8.8 0 1 1 1.8 8M3 4v6.2h6.2"/></svg>
-      </button>
-    </div>
+  <div class="wrap mural">
+    <div class="mural-title" aria-hidden="true"><span>ДЯДЯ</span><i></i><span>АРЧИ</span></div>
+    <button class="mural-replay" type="button" aria-label="Повторить анимацию надписи «Дядя Арчи»" hidden></button>
   </div>
   <div class="night">
     <div class="wrap">
@@ -157,22 +150,25 @@
           </nav>
           <button class="pill yellow foot-book" data-panel="booking"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Бронь стола</button>
         </div>
-        <div class="footer-contact">
+        <div class="footer-contact" id="bar-contact">
           <div class="foot-phone">
-            <label for="footer-bar">Телефон бара</label>
-            <a class="call-bar" href="tel:+79018697758">+7 (901) 869-77-58</a>
-            <div class="address-picker">
+            <label class="address-picker">
               <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
               <span class="selected-address" aria-hidden="true">Пушкинская, 268Г</span>
               <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
               <select id="footer-bar" autocomplete="off" aria-label="Выбрать адрес бара"><option value="0">Пушкинская, 268Г</option><option value="1">Пушкинская, 165</option><option value="2">Клубная, 47А</option><option value="3">9 Января, 213</option><option value="4">Карла Маркса, 244</option><option value="5">Архитектора Макарова, 2/1</option></select>
-            </div>
+            </label>
+            <a class="call-bar" href="tel:+79018697758">
+              <span class="phone-number">+7 (901) 869-77-58</span>
+              <span class="call-icon" aria-hidden="true"><svg class="icon"><use href="#phone"/></svg></span>
+            </a>
           </div>
           <div class="social-links">
-            <a href="https://vk.ru/uncle_archi_bar" target="_blank" rel="noopener" class="vk" aria-label="Сообщество «Дядя Арчи» ВКонтакте" title="Сообщество ВКонтакте">
+            <a class="vk" href="https://vk.ru/uncle_archi_bar" target="_blank" rel="noopener" aria-label="Сообщество «Дядя Арчи» ВКонтакте">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M2 5.3h3.55c.19 5.4 2.44 7.7 4.26 8.19V5.3h3.34v4.67c1.8-.2 3.7-2.37 4.34-4.67h3.35a9.17 9.17 0 0 1-4.12 5.95c1.48.73 3.94 2.48 4.9 6.63h-3.68c-.7-2.27-2.38-4.03-4.79-4.31v4.31h-.45C5.62 17.88 2.21 13.15 2 5.3Z"/></svg>
+              ВКонтакте
             </a>
-            <a class="write-vk" href="https://vk.me/uncle_archi_bar" target="_blank" rel="noopener">Написать нам <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            <a class="write-vk" href="https://vk.me/uncle_archi_bar" target="_blank" rel="noopener" aria-label="Написать в бар ВКонтакте">Написать <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
           </div>
         </div>
         <div class="footer-menu">
