@@ -129,6 +129,8 @@ let cart=readCart();
 let favs=readLikes();
 const panel = $('#panel'), content = $('#panel-body');
 const homePage = document.body.dataset.page==='home';
+const daily=homePage && typeof specials!=='undefined' ? specials : null;
+const heroControls=d=>daily?daily.controls(d):qty(d,true);
 const homeLink = 'index.html';
 let category = 'hits', size = 'mal', slide = 0, searching = false;
 let branch = Number(getSaved('bar',0));
@@ -273,7 +275,9 @@ function setSlide(i) {
   $('.hero-name').dataset.dish=id;
   $('.headline').textContent=title;
   $('.annotation').textContent=caption;
-  $('#hero-actions').innerHTML=qty(byId[id],true);
+  daily?.present(byId[id]);
+  $('#hero-actions').innerHTML=heroControls(byId[id]);
+  $('.hero').dispatchEvent(new Event('archi:slide'));
 }
 let lastSwipe=0;
 if(homePage){
@@ -382,7 +386,7 @@ function change(id,step){
   const d=byId[id], selected=$('[data-choice="'+id+'"]');
   $$('[data-count="'+id+'"]').forEach(item=>item.innerHTML=qty(d));
   if(selected) selected.innerHTML=dishControl(d);
-  if(homePage && slides[slide][0]===id) $('#hero-actions').innerHTML=qty(d,true);
+  if(homePage && slides[slide][0]===id) $('#hero-actions').innerHTML=heroControls(d);
   if(panel.open && panel.classList.contains('bag')) {
     const y=panel.scrollTop;showCart();panel.scrollTop=y;
   } else if(!panel.open && step>0 && n===1) notify('В корзине — '+dishName(d));
@@ -468,7 +472,7 @@ if(homePage){
     }
     refreshArt();
   }
-  setSlide(0);updateAnchor();
+  setSlide(daily?daily.first():0);updateAnchor();
 }
 basketBadge();
 

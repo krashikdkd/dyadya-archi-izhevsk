@@ -1,0 +1,11 @@
+.hero:hover .hero-images img.current{transform:none}
+.acting-layer{
+  pointer-events:none;position:absolute;top:0;left:50%;width:100%;height:auto;
+  aspect-ratio:1;transform:translateX(-50%)
+}
+.hero .greet{
+  position:absolute;inset:0 11% 50%;width:78%;height:50%;
+  touch-action:pan-y pinch-zoom;cursor:pointer;border-radius:28%
+}
+.hero .greet:focus-visible{outline:2px dashed var(--yellow);outline-offset:-5px}
+@media(prefers-reduced-motion:reduce){.acting-layer,.hero .greet{display:none}}

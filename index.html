@@ -11,8 +11,12 @@
   <link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="main.css?v=7">
+  <link rel="stylesheet" href="today.css?v=1">
+  <link rel="stylesheet" href="tonight.css?v=1">
   <script src="menu.js?v=5" defer></script>
-  <script src="app.js?v=7" defer></script>
+  <script src="today.js?v=1" defer></script>
+  <script src="app.js?v=8" defer></script>
+  <script src="tonight.js?v=1" defer></script>
   <script src="mural.js?v=6" defer></script>
 </head>
 <body id="top" data-page="home">
@@ -47,7 +51,7 @@
     </nav>
     <div class="tools">
       <button class="city" data-panel="locations"><svg class="icon"><use href="#pin"/></svg><span>Ижевск</span><svg class="icon"><use href="#down"/></svg></button>
-      <button class="book pill yellow" data-panel="booking"><svg class="icon"><use href="#calendar"/></svg><span>Бронь стола</span></button>
+      <button class="book pill yellow" data-panel="booking" aria-haspopup="dialog" aria-controls="panel"><svg class="icon"><use href="#calendar"/></svg><span>Столик на сегодня</span></button>
       <button class="basket pill" data-panel="cart" aria-label="Корзина"><svg class="icon"><use href="#bag"/></svg><span>Корзина</span><b hidden>0</b></button>
     </div>
   </div>
@@ -62,10 +66,12 @@
         <img data-slide-src data-src="images/home-tom.webp" data-srcset="images/home-tom-sm.webp 760w, images/home-tom.webp 1200w" sizes="(max-width: 639px) 94vw, (max-width: 1600px) 46vw, 745px" decoding="async" alt="">
         <img data-slide-src data-src="images/home-wings.webp" data-srcset="images/home-wings-sm.webp 760w, images/home-wings.webp 1200w" sizes="(max-width: 639px) 94vw, (max-width: 1600px) 46vw, 745px" decoding="async" alt="">
       </div>
+      <span class="day-stamp" hidden><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0l3.3 9.2L28 4l-5 8.7 9 3.3-9 3.2 5 8.8-8.7-5-3.3 9-3.3-9L4 28l5-8.8L0 16l9-3.3L4 4l8.7 5.2Z"/></svg>Блюдо дня</span>
       <div class="hero-caption" aria-live="polite">
         <button class="hero-name" data-dish="02795">
           <span class="annotation">Арчи рекомендует</span>
           <span class="headline">Свиные рёбра BBQ</span>
+          <span class="day-facts" hidden></span>
         </button>
         <div id="hero-actions"><button data-inc="02795" class="pill yellow" aria-label="В корзину — Рёбра в пряном соусе барбекю, 499 ₽">499 ₽<svg aria-hidden="true" class="icon "><use href="#add"/></svg></button></div>
       </div>

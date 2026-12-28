@@ -12,8 +12,12 @@
   <link rel="preload" href="../fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="main.css?v=3">
+  <link rel="stylesheet" href="../today.css?v=1">
+  <link rel="stylesheet" href="archie.css?v=1">
   <script src="menu.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="../today.js?v=1" defer></script>
+  <script src="app.js?v=8" defer></script>
+  <script src="archie.js?v=1" defer></script>
   <script src="mural.js" defer></script>
 </head>
 <body id="top" data-page="home">
@@ -63,10 +67,13 @@
         <img data-slide-src data-src="../images/comic-tom.webp" decoding="async" alt="">
         <img data-slide-src data-src="../images/comic-buffalo.webp" decoding="async" alt="">
       </div>
+      <button class="greet" type="button" aria-label="Поприветствовать Арчи" title="Подмигни, Арчи!" hidden></button>
+      <span class="day-stamp" hidden><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0l3.3 9.2L28 4l-5 8.7 9 3.3-9 3.2 5 8.8-8.7-5-3.3 9-3.3-9L4 28l5-8.8L0 16l9-3.3L4 4l8.7 5.2Z"/></svg>Блюдо дня</span>
       <div class="hero-caption" aria-live="polite">
         <button class="hero-name" data-dish="02795">
           <span class="annotation">Арчи рекомендует</span>
           <span class="headline">Свиные рёбра BBQ</span>
+          <span class="day-facts" hidden></span>
         </button>
         <div id="hero-actions"><button data-inc="02795" class="pill yellow" aria-label="В корзину — Рёбра в пряном соусе барбекю, 499 ₽">499 ₽<svg aria-hidden="true" class="icon "><use href="#add"/></svg></button></div>
       </div>
