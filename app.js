@@ -230,6 +230,7 @@ for (const img of $$('img[data-src]:not([data-slide-src])')) {
 function setSlide(i) {
   slide=(i+slides.length)%slides.length;
   const [id,title,caption]=slides[slide];
+  document.body.dataset.scene=slide;
   $('.hero').className='hero poster slide-'+slide;
   $$('.hero-images img').forEach((img,j)=>{
     if(slide===j) loadArt(img);
@@ -298,10 +299,39 @@ function book(i=branch) {
   $('#bar-select').onchange=e=>{book(e.target.value);$('#bar-select').focus()};
 }
 function navigation() {
-  show('drawer navigation',heading('Дядя Арчи')+
-    '<nav>'+$('.main-nav').innerHTML+'</nav>'+
-    '<button class="city" data-panel="locations">'+icon('pin')+'Ижевск '+icon('down')+'</button>'+
-    '<button class="pill yellow" data-panel="booking">'+icon('calendar')+'Бронь стола</button>');
+  const phone=$('.footer-contact .foot-phone').cloneNode(true);
+  phone.querySelector('select').removeAttribute('id');
+  const vk=$('.social-links .vk').cloneNode(true);
+  vk.replaceChildren(vk.querySelector('svg'));
+
+  show('navigation',
+    '<h2 class="sr" id="panel-title">Навигация по сайту «Дядя Арчи»</h2>'+
+    '<div class="nav-head">'+$('.tools .city').outerHTML+$('.tools .book').outerHTML+'</div>'+
+    '<nav aria-label="Разделы сайта">'+$('.main-nav').innerHTML+'</nav>'+
+    '<div class="nav-contacts">'+phone.outerHTML+
+      '<a class="nav-mail" href="mailto:archidad7@gmail.com"><span>По вопросам Карты Арчи</span>archidad7@gmail.com</a>'+
+      '<div class="nav-social">'+
+        '<a href="https://t.me/UncleArchie_bot" target="_blank" rel="noopener noreferrer" aria-label="Бонусный бот Дяди Арчи в Telegram" title="Бонусный бот в Telegram">'+
+          '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M21.7 3.2 2.8 10.5c-1.6.6-1.6 1.5-.3 1.9l4.8 1.5 10.9-6.8c.5-.3.9-.1.6.2L10 15.4l-.3 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.2 3.9c1 .5 1.6.2 1.9-1l3.1-15.5c.3-1.5-.5-2-1.6-1.5Z"/></svg></a>'+vk.outerHTML+
+      '</div>'+
+    '</div>'+
+    '<div class="nav-perks">'+
+      '<p>Копи до&nbsp;10% бонусами на&nbsp;Карте Арчи и&nbsp;оплачивай ими до&nbsp;половины счёта.</p>'+
+      '<div class="nav-passes">'+$('.footer-menu .wallet-button').outerHTML+
+        '<button type="button" class="wallet-button" data-panel="wallet" aria-label="Показать QR-код бонусной карты">'+
+          '<svg class="wallet-icon" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h8v8H2zM16 2h8v8h-8zM2 16h8v8H2z"/><path stroke-width="2.8" d="M5 6h2m12 0h2M5 20h2m7-5h5v4h5m-10 0v5h5m4-8v-3m0 12v-3"/></svg><span>Показать <b>QR-код</b></span>'+
+        '</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="nav-foot">'+$('.topbar .brand').outerHTML+
+      '<div>'+$('.legal-links a[href="privacy.html"]').outerHTML+'<p>'+$('.credits').textContent+'</p></div>'+
+    '</div>');
+
+  const picker=content.querySelector('.address-picker select');
+  picker.value=String(branch);
+  picker.onchange=()=>changeBranch(picker.value);
+  if(homePage) content.querySelector('nav .active')?.setAttribute('aria-current','location');
+  content.scrollTop=0;
 }
 function total() {return Object.keys(cart).reduce((sum,id)=>sum+byId[id].price*cart[id],0)}
 function basketBadge(){
@@ -414,12 +444,14 @@ if(!addressSelect.children.length) addressSelect.innerHTML=barOptions();
 function changeBranch(index,persist=true) {
   branch = Number(index);
   const [address, number] = bars[branch];
-  addressSelect.value=String(branch);
-  $('.selected-address').textContent=address;
-  const phone = $('.call-bar');
-  phone.href=tel(number);
-  phone.querySelector('.phone-number').textContent=number;
-  phone.setAttribute('aria-label','Позвонить в бар на улице '+address+', '+number);
+  for(const block of $$('.foot-phone')) {
+    block.querySelector('select').value=String(branch);
+    block.querySelector('.selected-address').textContent=address;
+    const phone=block.querySelector('.call-bar');
+    phone.href=tel(number);
+    phone.querySelector('.phone-number').textContent=number;
+    phone.setAttribute('aria-label','Позвонить в бар на улице '+address+', '+number);
+  }
   if(persist) save('bar',branch);
 }
 addressSelect.addEventListener('change',()=>changeBranch(addressSelect.value));

@@ -1,3 +1,6 @@
+body:not([data-page="home"])::before{opacity:.58;--spray:rgba(162,68,0,.13);background-blend-mode:screen,screen,normal}
+body[data-page="career"]::before{opacity:.45}
+body[data-page="loyalty"]::before{opacity:.55;--spray:#00634169}
 .story{--space:clamp(72px,7vw,125px);--corner:clamp(24px,2.7vw,48px);display:flow-root;overflow:clip}
 .story-block{margin-block:var(--space)}
 .story h1,.story strong,.snapshot-label,.job-name{font-family:var(--display);line-height:.95;font-weight:1000;text-transform:uppercase;letter-spacing:-.02em}
